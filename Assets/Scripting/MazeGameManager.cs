@@ -72,7 +72,16 @@ public class MazeGameManager : MonoBehaviour
             {
             timeRemaining -= Time.deltaTime;
             int seconds = Mathf.CeilToInt(timeRemaining);
-            if (timerText != null) timerText.text = "Time: " + seconds;
+            if (timerText != null)
+                {
+                timerText.text = "Time: " + seconds;
+
+                // تحويل لون الوقت للأحمر في آخر 20 ثانية لزيادة التوتر
+                if (timeRemaining <= 20f)
+                    {
+                    timerText.color = Color.red;
+                    }
+                }
             }
         else
             {
